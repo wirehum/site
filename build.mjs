@@ -54,7 +54,14 @@ const MARK =
   `<path d="M10 32h44" stroke-width="6"/></svg>`;
 
 // Values pages can use as {{name}}.
-const vars = { name: site.name, email: site.email };
+const vars = {
+  name: site.name,
+  email: site.email,
+  legalName: c.legalName,
+  number: c.number,
+  registeredIn: c.registeredIn,
+  registeredOffice: c.registeredOffice,
+};
 
 function fill(html, file) {
   return html.replace(/\{\{(\w+)\}\}/g, (_, k) => {
@@ -75,8 +82,10 @@ function legalLine() {
 }
 
 function footer() {
-  return `<footer class="foot"><p>${legalLine()}</p></footer>`;
+  return `<footer class="foot"><p class="links"><a href="/privacy/">Privacy</a></p><p>${legalLine()}</p></footer>`;
 }
+
+const NAV = `<nav class="nav" aria-label="Site"><a href="/#about">About</a><a href="/#veer">Veer</a><a href="/privacy/">Privacy</a></nav>`;
 
 function page({ meta, body, path }) {
   const home = meta.layout === "home";
@@ -116,8 +125,8 @@ function page({ meta, body, path }) {
   ].join("");
 
   const main = home
-    ? `<canvas id="wire" aria-hidden="true"></canvas><main class="hero">${body}</main>${footer()}<script>${homeScript}</script>`
-    : `<header class="bar"><a class="mark" href="/" aria-label="${escape(site.name)} home">${MARK}${escape(site.name.toLowerCase())}</a></header><div class="trace" aria-hidden="true"></div><main class="prose">${body}</main>${footer()}`;
+    ? `<canvas id="wire" aria-hidden="true"></canvas><main class="home-main">${body}</main>${footer()}<script>${homeScript}</script>`
+    : `<header class="bar"><a class="mark" href="/" aria-label="${escape(site.name)} home">${MARK}${escape(site.name.toLowerCase())}</a>${NAV}</header><div class="trace" aria-hidden="true"></div><main class="prose">${body}</main>${footer()}`;
 
   return `<!doctype html><html lang="en-GB"><head>${head}</head><body class="${home ? "home" : "doc"}">${main}</body></html>`;
 }

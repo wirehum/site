@@ -112,6 +112,11 @@
     [lens, lensCtx] = surface(240, 240);
     pulses = [];
     for (let i = 0; i < target(); i++) spawn(null, null, Math.random());
+    measureTitle();
+  }
+
+  // The canvas stays put while the page scrolls, so the name's box is measured again on scroll.
+  function measureTitle() {
     const r = name.getBoundingClientRect();
     titleBox = { x0: r.left - 40, x1: r.right + 40, y0: r.top - 30, y1: r.bottom + 30 };
   }
@@ -283,6 +288,7 @@
       if (innerWidth !== W || Math.abs(innerHeight - H) > 140) start();
     }, 150);
   });
+  addEventListener("scroll", () => titleBox && measureTitle(), { passive: true });
   still.addEventListener?.("change", start);
   start();
 })();

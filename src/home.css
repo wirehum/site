@@ -5,9 +5,15 @@
   height: 100%;
   display: block;
 }
-.hero {
+.home-main {
   position: relative;
   flex: 1;
+}
+/* The hero fills most of the first screen, so the top of About shows and invites a scroll. */
+.hero {
+  position: relative;
+  min-height: 86vh;
+  min-height: 86svh;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -56,4 +62,86 @@
 }
 .home .foot {
   background: linear-gradient(#0a0a0a00, #0a0a0acc 40%, #0a0a0a);
+}
+
+/* Below the hero, the wires fade out behind a dark panel so the text reads cleanly. */
+.more {
+  position: relative;
+  padding: 48px 16px 24px;
+  background: linear-gradient(#0a0a0a00, #0a0a0aee 7rem, #0a0a0af5);
+  color: var(--body);
+}
+.block {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 24px;
+}
+.kicker {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.block p {
+  margin-top: 0.85rem;
+}
+.block .lead {
+  margin-top: 1.25rem;
+  font-size: clamp(1.15rem, 3.4vw, 1.4rem);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--fg);
+}
+.app h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 1.25rem;
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-weight: 250;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--fg);
+}
+.app h3 + .lead {
+  margin-top: 0.5rem;
+}
+.tag {
+  padding: 3px 10px;
+  border: 1px solid #3a3835;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 12px;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+.features li {
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #11100f;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.features b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.block .meta {
+  margin-top: 1.5rem;
+  font-size: 13px;
+  color: var(--dim);
 }

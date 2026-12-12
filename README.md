@@ -1,13 +1,13 @@
 # wirehum.com
 
-The Wirehum company website: a single dark page with light running along wires, the company name, a contact address and the registered company details.
+The Wirehum company website: a dark home page with light running along wires, the company name and a contact address, then an About section and the apps we're making (Veer). A privacy policy page covers the site and the apps. The registered company details are in every page's footer.
 
-It's built for speed. The page is one HTML file with its CSS inlined, and the animation is an inline script of about 3 KB gzipped. The page is about 4.5 KB over the wire, in a single request, with no web fonts, images or third-party scripts. The text is plain HTML, so it shows before the script runs.
+It's built for speed. The page is one HTML file with its CSS inlined, and the animation is an inline script of about 3 KB gzipped. The home page is about 6 KB over the wire, in a single request, with no web fonts, images or third-party scripts. The text is plain HTML, so it shows before the script runs.
 
 ## Layout
 
 - `site.config.mjs` holds the company details: name, contact email, and the registered name, number, place of registration and registered office that UK law requires on a company's website. They appear in the footer.
-- `src/pages/` has the home page and the 404 page, each an HTML fragment starting with a JSON comment (path, title, description). `{{name}}` style values come from the config.
+- `src/pages/` has the home page, the privacy policy (`/privacy/`) and the 404 page, each an HTML fragment starting with a JSON comment (path, title, description). `{{name}}` style values come from the config, including the company details (`{{legalName}}`, `{{number}}`, `{{registeredIn}}`, `{{registeredOffice}}`). Update the privacy policy, and its date, whenever an app starts handling data differently.
 - `src/wire.js` is the home page animation, a 2D canvas:
   - The wires are drawn once to an offscreen canvas, and each frame only draws the pulses.
   - It honours `prefers-reduced-motion` by drawing a single still frame.
