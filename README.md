@@ -2,7 +2,7 @@
 
 The Wirehum company website: a dusk sky crossed by wires, the company name, one line about what we do, and a list of our apps. Each app links to its own site, which holds everything about it, including its privacy policy. The registered company details are in every page's footer.
 
-It's built for speed. Each page is one HTML file with its CSS, script and font inlined, so a visit is a single request of about 26 KB, with no third-party scripts. The text is plain HTML, so it shows before the script runs.
+It's built for speed. Each page is one HTML file with its CSS, script and font inlined, so a visit is a single request of about 29 KB, with no third-party scripts. The text is plain HTML, so it shows before the script runs.
 
 ## Layout
 
@@ -10,7 +10,9 @@ It's built for speed. Each page is one HTML file with its CSS, script and font i
 - **To add an app**, put a square SVG of its icon in `src/apps/` and add its name, tagline, URL and icon to `apps` in `site.config.mjs`.
 - `src/pages/` has the home page and the 404 page, each an HTML fragment starting with a JSON comment (path, title, description). `{{name}}`, `{{email}}` and `{{apps}}` are filled in by the build.
 - `src/wire.js` draws the home page's wires, swallows and horizon as SVG:
-  - Nothing moves by itself. When a pointer crosses a wire, or a tap lands on one, it quivers and settles, and its birds move with it.
+  - Each wire is a small string simulation. A pointer crossing it, or a tap on it, sends a ripple along it that bounces off the ends and fades.
+  - Birds take off when a ripple reaches them, leave the screen, and come back to a free spot 4 to 11 seconds later. If their wire is flicked as they come in to land, they turn away. Left alone, a bird turns round or moves along every few seconds.
+  - Frames are only drawn while something is moving.
   - It honours `prefers-reduced-motion` by keeping everything still.
 - `src/*.css` is inlined into each page: `base.css` everywhere, `home.css` on the home page, `doc.css` on the 404 page.
 - `src/fonts/` has Cabin, cut down to the Latin characters the site uses, and its licence (SIL Open Font License). A character outside that set falls back to a system font.
