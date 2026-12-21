@@ -1,13 +1,17 @@
-/* Shared by every page. System fonts only: nothing to download before the text shows. */
+/* Shared by every page. The font is inlined by the build, so there's nothing extra to download. */
+@font-face {
+  font-family: Cabin;
+  src: url("{{font}}") format("woff2");
+  font-weight: 400 500;
+}
 :root {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --fg: #ece9e4;
-  --body: #cdc9c2;
-  --dim: #918d86;
-  --rule: #222120;
-  --accent: #f1e6d2;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ground: #070d12;
+  --fg: #e6ebe6;
+  --body: #b3bfbf;
+  --dim: #85959a;
+  --dusk: #d9cba0;
+  --line: #4d6168;
 }
 *,
 *::before,
@@ -17,7 +21,7 @@
   padding: 0;
 }
 html {
-  background: var(--bg);
+  background: var(--ground);
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -25,61 +29,57 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.65 var(--sans);
+  color: var(--body);
+  font: 400 18px/1.6 Cabin, "Gill Sans", "Trebuchet MS", sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+main {
+  flex: 1;
 }
 a {
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: #3b4855;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
   text-decoration-thickness: 1px;
-  transition:
-    color 0.15s,
-    text-decoration-color 0.15s;
+  text-underline-offset: 4px;
 }
 a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--dusk);
+  text-decoration-color: currentColor;
 }
 :focus-visible {
-  outline: 1px solid var(--accent);
+  outline: 2px solid var(--dusk);
   outline-offset: 4px;
   border-radius: 2px;
 }
 ::selection {
-  background: #f1e6d233;
+  background: #d9cba040;
 }
-
-.foot {
-  position: relative;
-  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
-  font: 11.5px/1.8 var(--sans);
-  letter-spacing: 0.02em;
-  color: #7c7872;
-  text-align: center;
+.wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 72px);
 }
-.foot span {
+.nb {
   white-space: nowrap;
 }
-.foot .links {
-  margin-bottom: 4px;
-  font-size: 12.5px;
+/* Dusk, from night overhead to the last light on the horizon. */
+.sky {
+  background: linear-gradient(#0c1622 0, #1b3742 34%, #4b6d67 54%, #b0a87e 64%, #cbb888 67%);
+  background: linear-gradient(
+    in oklab,
+    #0c1622 0,
+    #12232f 18%,
+    #1b3742 34%,
+    #2c4f55 45%,
+    #4b6d67 54%,
+    #7d8d74 60%,
+    #b0a87e 64%,
+    #cbb888 67%
+  );
 }
-.foot .links a {
-  color: #a19c95;
-}
-.foot b {
-  font-weight: inherit;
-}
-@media (max-width: 640px) {
-  .foot span {
-    display: block;
-    white-space: normal;
-  }
-  .foot b {
-    display: none;
-  }
+.foot {
+  padding-block: clamp(72px, 10vw, 130px) calc(32px + env(safe-area-inset-bottom));
+  font-size: 15px;
+  color: var(--dim);
 }

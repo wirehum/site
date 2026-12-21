@@ -1,147 +1,138 @@
-#wire {
-  position: fixed;
+/* The first screen: wires against the sky, and the name on the dark ground below the horizon. */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+#wires {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  fill: none;
+  stroke: var(--ground);
 }
-.home-main {
-  position: relative;
-  flex: 1;
+#wires .solid {
+  fill: var(--ground);
+  stroke: none;
 }
-/* The hero fills most of the first screen, so the top of About shows and invites a scroll. */
-.hero {
+.hero .wrap {
   position: relative;
-  min-height: 86vh;
-  min-height: 86svh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 22px;
-  padding: 48px 16px;
-  text-align: center;
-  --hum: 0;
-  /* A pool of darkness behind the name, so streaks never cross the text at full strength. */
-  background: radial-gradient(
-    ellipse min(40rem, 90vw) min(14rem, 32vw) at 50% 50%,
-    #0a0a0ae6 0,
-    #0a0a0ab3 45%,
-    #0a0a0a00 100%
-  );
+  padding-bottom: clamp(28px, 5vh, 56px);
 }
 .name {
-  font-weight: 300;
-  font-size: clamp(3.25rem, 15vw, 9rem);
-  line-height: 1;
+  margin-left: -0.04em;
+  font-weight: 500;
+  font-size: clamp(3.6rem, 10.5vw, 9rem);
+  line-height: 0.95;
   letter-spacing: -0.035em;
   text-transform: lowercase;
-  color: #f3f0eb;
-  user-select: none;
-  -webkit-user-select: none;
-  text-shadow: 0 0 calc(var(--hum) * 14px) rgb(255 240 220 / calc(var(--hum) * 0.3));
-}
-.logo {
-  width: clamp(64px, 14vw, 104px);
-  height: auto;
-  color: var(--accent);
-}
-/* The echoes spread a little while pulses pass behind the name. */
-.logo .echo {
-  transform-box: view-box;
-  transform-origin: 32px 32px;
-  transform: scaleY(calc(1 + var(--hum) * 0.35));
-}
-.mail {
-  font: 15px/1.4 var(--sans);
-  letter-spacing: 0.01em;
-  color: #b5b0a8;
-  text-decoration-color: transparent;
-}
-.mail:hover {
-  text-decoration-color: var(--accent);
-}
-.home .foot {
-  background: linear-gradient(#0a0a0a00, #0a0a0acc 40%, #0a0a0a);
-}
-
-/* Below the hero, the wires fade out behind a dark panel so the text reads cleanly. */
-.more {
-  position: relative;
-  padding: 48px 16px 24px;
-  background: linear-gradient(#0a0a0a00, #0a0a0aee 7rem, #0a0a0af5);
-  color: var(--body);
-}
-.block {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 32px 0 40px;
-  border-top: 1px solid var(--rule);
-  scroll-margin-top: 24px;
-}
-.kicker {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.block p {
-  margin-top: 0.85rem;
-}
-.block .lead {
-  margin-top: 1.25rem;
-  font-size: clamp(1.15rem, 3.4vw, 1.4rem);
-  font-weight: 300;
-  line-height: 1.45;
   color: var(--fg);
 }
-.app h3 {
+.under {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  margin-top: 1.25rem;
-  font-size: clamp(2rem, 7vw, 2.75rem);
-  font-weight: 250;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  color: var(--fg);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 40px;
+  margin-top: 0.9rem;
 }
-.app h3 + .lead {
-  margin-top: 0.5rem;
+.under p {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
 }
-.tag {
-  padding: 3px 10px;
-  border: 1px solid #3a3835;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--accent);
+.under nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
 }
-.features {
+
+.block {
+  padding-top: clamp(72px, 11vw, 150px);
+}
+.block .wrap {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 12px;
-  margin-top: 1.5rem;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 40px;
+}
+.block h2 {
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--dusk);
+}
+.lead {
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+
+.apps {
   list-style: none;
 }
-.features li {
-  padding: 16px 18px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: #11100f;
-  font-size: 15px;
-  line-height: 1.55;
+.apps li + li {
+  margin-top: 2.5rem;
 }
-.features b {
+.apps a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px clamp(18px, 2vw, 28px);
+  text-decoration: none;
+}
+.apps svg {
+  width: clamp(68px, 7vw, 92px);
+  height: auto;
+  border-radius: 22%;
+}
+.apps b {
   display: block;
-  margin-bottom: 4px;
   font-weight: 500;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   color: var(--fg);
 }
-.block .meta {
-  margin-top: 1.5rem;
-  font-size: 13px;
-  color: var(--dim);
+.apps .tagline {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+  color: var(--body);
+}
+.apps .site {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.apps a:hover b {
+  color: var(--dusk);
+}
+.apps a:hover .site {
+  text-decoration-color: currentColor;
+}
+
+/* On very narrow phones the text wraps more, so it needs more ground below the horizon. */
+@media (max-width: 380px) {
+  .hero {
+    min-height: 700px;
+  }
+}
+@media (max-width: 760px) {
+  .block .wrap {
+    grid-template-columns: 1fr;
+  }
+  .apps a {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .apps .site {
+    grid-column: 2;
+  }
 }

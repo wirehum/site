@@ -1,123 +1,28 @@
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
+/* Plain pages (the 404): a strip of the same sky with one wire across it, then text on the ground. */
+.strip {
+  height: 38vh;
+  min-height: 220px;
+  background-size: 100% 149%;
+}
+.strip svg {
+  display: block;
   width: 100%;
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 28px 16px 18px;
+  height: 100%;
+  fill: none;
+  stroke: var(--ground);
+  stroke-width: 2;
 }
-.mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 24px;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  text-decoration: none;
-}
-.mark-icon {
-  width: 30px;
-  height: 30px;
-  color: var(--accent);
-}
-
-.nav {
-  display: flex;
-  gap: 20px;
-  font-size: 14px;
-}
-.nav a {
-  color: var(--dim);
-  text-decoration-color: transparent;
-}
-.nav a:hover {
-  color: var(--accent);
-}
-
-/* One wire under the header, with a pulse running along it. */
-.trace {
-  position: relative;
-  height: 1px;
-  background: var(--rule);
-  overflow: hidden;
-}
-.trace::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 220px;
-  height: 1px;
-  background: linear-gradient(90deg, #f1e6d200, #f1e6d266 70%, #fff8ec);
-  transform: translateX(-220px);
-  animation: run 6s cubic-bezier(0.45, 0, 0.2, 1) 1s infinite;
-}
-@keyframes run {
-  0% {
-    transform: translateX(-220px);
-  }
-  55%,
-  100% {
-    transform: translateX(100vw);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .trace::after {
-    display: none;
-  }
-}
-
 .prose {
-  flex: 1;
-  width: 100%;
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 40px 16px 64px;
-  color: var(--body);
+  padding-top: clamp(36px, 6vw, 72px);
 }
 .prose h1 {
-  font-size: clamp(1.9rem, 6vw, 2.5rem);
-  font-weight: 250;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--fg);
 }
 .prose p {
-  margin-top: 0.85rem;
-}
-.prose .lead {
-  margin-top: 1.75rem;
-  font-size: 1.1rem;
-  color: var(--fg);
-}
-.prose .updated {
-  margin-top: 0.5rem;
-  font-size: 13px;
-  color: var(--dim);
-}
-.prose h2 {
-  margin-top: 2.5rem;
-  font-size: 1.3rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--fg);
-}
-.prose h3 {
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--fg);
-}
-.prose ul {
-  margin-top: 0.85rem;
-  padding-left: 1.25rem;
-}
-.prose li + li {
-  margin-top: 0.5rem;
-}
-.prose li::marker {
-  color: var(--dim);
+  max-width: 62ch;
+  margin-top: 1.1rem;
 }

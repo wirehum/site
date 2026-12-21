@@ -1,38 +1,28 @@
 <!--{"path": "/", "layout": "home"}-->
-<section class="hero">
-  <svg class="logo" viewBox="0 12 64 40" overflow="visible" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
-    <g class="echo">
-      <path d="M24 16h16M24 48h16" stroke-width="1.5" opacity=".18"/>
-      <path d="M19 20h26M19 44h26" stroke-width="2" opacity=".32"/>
-      <path d="M14 25h36M14 39h36" stroke-width="3" opacity=".6"/>
-    </g>
-    <path d="M10 32h44" stroke-width="5"/>
-  </svg>
-  <h1 class="name">{{name}}</h1>
-  <a class="mail" href="mailto:{{email}}">{{email}}</a>
-</section>
-
-<div class="more">
-  <section class="block" id="about" aria-labelledby="about-title">
-    <h2 class="kicker" id="about-title">About</h2>
-    <p class="lead">Wirehum is an independent software company in London. We make small, fast apps that do one job well, for phones and the devices people take outside with them.</p>
-    <p>We build for iPhone, Android and Garmin's Connect IQ platform. Our apps collect only what they need to work: no accounts, no adverts and no tracking. The <a href="/privacy/">privacy policy</a> explains exactly what that means.</p>
-    <p>Questions, ideas and bug reports all go to <a href="mailto:{{email}}">{{email}}</a>.</p>
-  </section>
-
-  <section class="block" id="veer" aria-labelledby="veer-title">
-    <h2 class="kicker">What we're making</h2>
-    <div class="app">
-      <h3 id="veer-title">Veer <span class="tag">In development</span></h3>
-      <p class="lead">Send a route to your Garmin mid-ride.</p>
-      <p>Garmin bike computers can't sync a new course during an activity, so a change of plan usually means stopping the ride. With Veer, you pick a place on your phone and the route is on your Garmin a few seconds later, while your ride keeps recording.</p>
-      <ul class="features">
-        <li><b>Routes from anywhere.</b> Search for a place, tap the map, share a place or directions from Google Maps or Apple Maps, or open a GPX, TCX or FIT file.</li>
-        <li><b>Planned for bikes.</b> Routes start from where you are, and you can add stops along the way.</li>
-        <li><b>Your device navigates.</b> Routes arrive as ordinary courses, so you get your device's own map, turn prompts, rerouting and climb profile.</li>
-        <li><b>Works across Garmin.</b> A small Connect IQ data field receives routes on Edge bike computers and most recent Garmin watches.</li>
-      </ul>
-      <p class="meta">Coming to iPhone and Android. Garmin, Edge and Connect IQ are trademarks of Garmin Ltd. or its subsidiaries. Veer isn't made or endorsed by Garmin.</p>
+<div class="hero sky">
+  <svg id="wires" aria-hidden="true"></svg>
+  <div class="wrap">
+    <h1 class="name">{{name}}</h1>
+    <div class="under">
+      <p>An independent software company in London</p>
+      <nav aria-label="Site"><a href="#about">About</a><a href="#apps">Apps</a><a href="mailto:{{email}}">{{email}}</a></nav>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div>
+        <p class="lead">We make small, fast apps that do one job well.</p>
+        <p>Questions, ideas and bug reports all go to <a href="mailto:{{email}}">{{email}}</a>.</p>
+      </div>
     </div>
   </section>
-</div>
+  <section class="block" id="apps">
+    <div class="wrap">
+      <h2>Apps</h2>
+      <ul class="apps">{{apps}}</ul>
+    </div>
+  </section>
+</main>

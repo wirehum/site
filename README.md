@@ -1,22 +1,22 @@
 # wirehum.com
 
-The Wirehum company website: a dark home page with light running along wires, the company name and a contact address, then an About section and the apps we're making (Veer). A privacy policy page covers the site and the apps. The registered company details are in every page's footer.
+The Wirehum company website: a dusk sky crossed by wires, the company name, one line about what we do, and a list of our apps. Each app links to its own site, which holds everything about it, including its privacy policy. The registered company details are in every page's footer.
 
-It's built for speed. The page is one HTML file with its CSS inlined, and the animation is an inline script of about 3 KB gzipped. The home page is about 6 KB over the wire, in a single request, with no web fonts, images or third-party scripts. The text is plain HTML, so it shows before the script runs.
+It's built for speed. Each page is one HTML file with its CSS, script and font inlined, so a visit is a single request of about 26 KB, with no third-party scripts. The text is plain HTML, so it shows before the script runs.
 
 ## Layout
 
-- `site.config.mjs` holds the company details: name, contact email, and the registered name, number, place of registration and registered office that UK law requires on a company's website. They appear in the footer.
-- `src/pages/` has the home page, the privacy policy (`/privacy/`) and the 404 page, each an HTML fragment starting with a JSON comment (path, title, description). `{{name}}` style values come from the config, including the company details (`{{legalName}}`, `{{number}}`, `{{registeredIn}}`, `{{registeredOffice}}`). Update the privacy policy, and its date, whenever an app starts handling data differently.
-- `src/wire.js` is the home page animation, a 2D canvas:
-  - The wires are drawn once to an offscreen canvas, and each frame only draws the pulses.
-  - It honours `prefers-reduced-motion` by drawing a single still frame.
-  - It pauses with the tab, and caps the pixel ratio at 2.
-  - Moving a mouse sends pulses down the nearest wire, and clicking or tapping fires a burst. The name glows as pulses pass behind it.
-- The logo is the Echo mark: a bold wire with fading afterimages either side. It sits above the name on the home page (its echoes spread a little as the name glows) and beside the wordmark in the 404 page's header, inline in both, so it costs no request. `static/favicon.svg` is a version tuned for tab sizes, and `static/apple-touch-icon.png` is for iPhone home screens.
+- `site.config.mjs` holds the company details: name, contact email, and the registered name, number, place of registration and registered office that UK law requires on a company's website. It also lists the apps.
+- **To add an app**, put a square SVG of its icon in `src/apps/` and add its name, tagline, URL and icon to `apps` in `site.config.mjs`.
+- `src/pages/` has the home page and the 404 page, each an HTML fragment starting with a JSON comment (path, title, description). `{{name}}`, `{{email}}` and `{{apps}}` are filled in by the build.
+- `src/wire.js` draws the home page's wires, swallows and horizon as SVG:
+  - Nothing moves by itself. When a pointer crosses a wire, or a tap lands on one, it quivers and settles, and its birds move with it.
+  - It honours `prefers-reduced-motion` by keeping everything still.
+- `src/*.css` is inlined into each page: `base.css` everywhere, `home.css` on the home page, `doc.css` on the 404 page.
+- `src/fonts/` has Cabin, cut down to the Latin characters the site uses, and its licence (SIL Open Font License). A character outside that set falls back to a system font.
+- `static/` is copied as is. `favicon.svg` is the Echo mark tuned for tab sizes, and `apple-touch-icon.png` is for iPhone home screens.
 - `brand/` holds the master logo files and isn't published: `mark.svg` for dark backgrounds, `mark-on-light.svg` for light ones, and `avatar.svg` with `avatar.png` (500 px), the GitHub organisation's avatar.
-- `src/*.css` is inlined into each page (`home.css` for the home page, `doc.css` for the 404 page). `static/` is copied as is.
-- `build.mjs` writes everything to `dist/`, along with `sitemap.xml`, `robots.txt`, `.well-known/security.txt` (its expiry rolls forward on every build). GitHub Pages can't set response headers, so each page carries a Content Security Policy in a meta tag that allows only its own inlined script and styles, by hash. Any inline `style="…"` attribute will be blocked, so use classes.
+- `build.mjs` writes everything to `dist/`, along with `sitemap.xml`, `robots.txt` and `.well-known/security.txt` (its expiry rolls forward on every build). GitHub Pages can't set response headers, so each page carries a Content Security Policy in a meta tag that allows only its own inlined script and styles, by hash. Any inline `style="…"` attribute will be blocked, so use classes.
 - `serve.mjs` serves `dist/` locally the way GitHub Pages does, including the 404 page.
 - `.github/workflows/pages.yml` builds and publishes the site.
 

@@ -9,7 +9,6 @@ import { dirname, join } from "node:path";
 import site from "./site.config.mjs";
 
 const OUT = "dist";
-const year = new Date().getFullYear();
 const c = site.company;
 
 if (!c.legalName || !c.number || !c.registeredIn || !c.registeredOffice) {
@@ -18,6 +17,9 @@ if (!c.legalName || !c.number || !c.registeredIn || !c.registeredOffice) {
 
 const escape = (s) =>
   String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+
+// Keeps hyphenated words and number ranges on one line.
+const unbroken = (s) => escape(s).replace(/\S+[-–]\S+/g, `<span class="nb">$&</span>`);
 
 const minifyCss = (s) =>
   s
@@ -39,53 +41,47 @@ const minifyJs = (s) =>
 const sha256 = (s) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`;
 
 const src = (f) => readFile(join("src", f), "utf8");
-const base = minifyCss(await src("base.css"));
+const font = (await readFile("src/fonts/cabin.woff2")).toString("base64");
+const base = minifyCss(await src("base.css")).replace("{{font}}", `data:font/woff2;base64,${font}`);
 const styles = {
   home: base + minifyCss(await src("home.css")),
   doc: base + minifyCss(await src("doc.css")),
 };
 const homeScript = minifyJs(await src("wire.js"));
 
-// The Wirehum mark (brand/mark.svg), inline so it needs no request. Its colour follows the text.
-const MARK =
-  `<svg class="mark-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">` +
-  `<path d="M19 20h26M19 44h26" stroke-width="2.5" opacity=".32"/>` +
-  `<path d="M14 25h36M14 39h36" stroke-width="3.5" opacity=".6"/>` +
-  `<path d="M10 32h44" stroke-width="6"/></svg>`;
+async function appItem({ name, tagline, url, icon }) {
+  const logo = (await src(join("apps", icon)))
+    .replace(/<svg[^>]*?(viewBox="[^"]*")[^>]*>/, `<svg $1 aria-hidden="true">`)
+    .trim();
+  const host = new URL(url).host;
+  return (
+    `<li><a href="${escape(url)}">${logo}` +
+    `<span><b>${escape(name)}</b> <span class="tagline">${unbroken(tagline)}</span></span> ` +
+    `<span class="site">${escape(host)}</span></a></li>`
+  );
+}
+const appList = (await Promise.all(site.apps.map(appItem))).join("");
 
 // Values pages can use as {{name}}.
 const vars = {
-  name: site.name,
-  email: site.email,
-  legalName: c.legalName,
-  number: c.number,
-  registeredIn: c.registeredIn,
-  registeredOffice: c.registeredOffice,
+  name: escape(site.name),
+  email: escape(site.email),
+  apps: appList,
 };
 
 function fill(html, file) {
   return html.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in vars)) throw new Error(`${file}: unknown value {{${k}}}`);
-    return escape(vars[k]);
+    return vars[k];
   });
 }
 
-// One line on wide screens; on phones each part gets a line of its own.
-function legalLine() {
-  return [
-    escape(c.legalName),
-    `Registered in ${escape(c.registeredIn)}, no. ${escape(c.number)}`,
-    `Registered office ${escape(c.registeredOffice)}`,
-  ]
-    .map((part) => `<span>${part}</span>`)
-    .join(`<b aria-hidden="true"> · </b>`);
-}
-
 function footer() {
-  return `<footer class="foot"><p class="links"><a href="/privacy/">Privacy</a></p><p>${legalLine()}</p></footer>`;
+  return (
+    `<footer class="foot"><div class="wrap"><p>${escape(c.legalName)} is registered in ${escape(c.registeredIn)}, ` +
+    `no. ${escape(c.number)}. Registered office: ${unbroken(c.registeredOffice)}.</p></div></footer>`
+  );
 }
-
-const NAV = `<nav class="nav" aria-label="Site"><a href="/#about">About</a><a href="/#veer">Veer</a><a href="/privacy/">Privacy</a></nav>`;
 
 function page({ meta, body, path }) {
   const home = meta.layout === "home";
@@ -98,6 +94,7 @@ function page({ meta, body, path }) {
     "default-src 'none'",
     home ? `script-src ${sha256(homeScript)}` : "",
     `style-src ${sha256(css)}`,
+    "font-src data:",
     "img-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -112,7 +109,7 @@ function page({ meta, body, path }) {
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(description)}">`,
     indexable ? `<link rel="canonical" href="${url}">` : `<meta name="robots" content="noindex">`,
-    `<meta name="theme-color" content="#0a0a0a">`,
+    `<meta name="theme-color" content="#0c1622">`,
     `<meta name="color-scheme" content="dark">`,
     `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
@@ -124,11 +121,12 @@ function page({ meta, body, path }) {
     `<style>${css}</style>`,
   ].join("");
 
-  const main = home
-    ? `<canvas id="wire" aria-hidden="true"></canvas><main class="home-main">${body}</main>${footer()}<script>${homeScript}</script>`
-    : `<header class="bar"><a class="mark" href="/" aria-label="${escape(site.name)} home">${MARK}${escape(site.name.toLowerCase())}</a>${NAV}</header><div class="trace" aria-hidden="true"></div><main class="prose">${body}</main>${footer()}`;
+  const content = home
+    ? `${body}${footer()}<script>${homeScript}</script>`
+    : `<div class="strip sky" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M-1 42Q45 78 101 16" vector-effect="non-scaling-stroke"/></svg></div>` +
+      `<main class="prose wrap">${body}</main>${footer()}`;
 
-  return `<!doctype html><html lang="en-GB"><head>${head}</head><body class="${home ? "home" : "doc"}">${main}</body></html>`;
+  return `<!doctype html><html lang="en-GB"><head>${head}</head><body>${content}</body></html>`;
 }
 
 // Pages start with a JSON comment: {"path": "/", "title": "…", "description": "…"}.

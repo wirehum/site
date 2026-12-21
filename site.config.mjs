@@ -7,6 +7,17 @@ export default {
 
   email: "hello@wirehum.com",
 
+  // The apps on the home page. Each links to its own site, which has its own privacy policy.
+  // `icon` is a square SVG in src/apps/, inlined into the page.
+  apps: [
+    {
+      name: "Veer",
+      tagline: "Send a route to your Garmin mid-ride",
+      url: "https://veerbike.app/",
+      icon: "veer.svg",
+    },
+  ],
+
   // UK law requires a limited company's website to show its registered name, number, place of
   // registration and registered office. They appear in one quiet line at the foot of the page.
   company: {
